@@ -1,14 +1,20 @@
 console.log("Hello World");
 
-let cc = "";
+let computerChoice = "";
 function getComputerChoice() {
     x = Math.random();
     if (x >= 0 && x < 0.33) {
-        cc = "rock";
+        computerChoice = "rock";
     } else if (x >= 0.33 && x < 0.66) {
-        cc = "paper";
+        computerChoice = "paper";
     } else {
-        cc = "scissors";
+        computerChoice = "scissors";
     }
-    return cc;
+    return computerChoice;
+}
+
+let humanChoice = "";
+function getHumanChoice() {
+    humanChoice = prompt("Choose rock, paper, or scissors:");
+    return humanChoice;
 }
