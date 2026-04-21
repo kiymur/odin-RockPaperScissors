@@ -50,7 +50,7 @@ function playGame() {
     //const humanSelection = getHumanChoice();
     //const computerSelection = getComputerChoice();
 
-    for(var i = 0; i < 4; i++){
+    for(var i = 0; i < 5; i++){
         playRound(getHumanChoice(), getComputerChoice());
         /*console.log(humanChoice);
         console.log(computerChoice);*/
