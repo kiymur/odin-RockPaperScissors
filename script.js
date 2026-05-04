@@ -57,12 +57,12 @@ function playGame() {
             results.textContent = `Final Result: ${humanScore} - ${computerScore} You win! Congratulations!`;
             humanScore = 0;
             computerScore = 0;
-            score.textContent = " ";
+            score.textContent = "Click one to start a new game";
         } else if (computerScore == 5) {
             results.textContent = `Final Result: ${humanScore} - ${computerScore} You lose! Better luck next time!`;
             humanScore = 0;
             computerScore = 0;
-            score.textContent = " ";
+            score.textContent = "Click one to start a new game";
         }
     }
     //console.log(`outside: ${humanScore}`);
