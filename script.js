@@ -47,6 +47,14 @@ function playGame() {
         }
     }
 
+    const rockBtn = document.querySelector('.rockBtn');
+    const paperBtn = document.querySelector('.paperBtn');
+    const scissorsBtn = document.querySelector('.scissorsBtn');
+
+    rockBtn.addEventListener("click", () => playRound("rock", getComputerChoice));
+    paperBtn.addEventListener("click", () => playRound("paper", getComputerChoice));
+    scissorsBtn.addEventListener("click", () => playRound("scissors", getComputerChoice));
+
     if (humanScore > computerScore) {
         console.log("You win! Congratulations!")
     } else if (humanScore < computerScore) {
