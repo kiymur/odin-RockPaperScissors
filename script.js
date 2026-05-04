@@ -20,33 +20,40 @@ function getHumanChoice() {
     return humanChoice;
 }
 
+let humanScore = 0;
+let computerScore = 0;
 function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
     const results = document.querySelector("#results");
+    const score = document.querySelector("#score");
+    score.textContent = `Human Score: ${humanScore} \n\n Computer Score: ${computerScore}`;
     function playRound(humanChoice, computerChoice) {
         if (humanChoice === "rock" && computerChoice === "paper"){
             results.textContent = "You lose! Paper covers rock.";
-            computerScore++;
+            ++computerScore;
         } else if (humanChoice === "rock" && computerChoice === "scissors"){
             results.textContent = "You win! Rock crushes scissors.";
-            humanScore++;
+            ++humanScore;
         } else if (humanChoice === "paper" && computerChoice === "rock"){
             results.textContent = "You win! Paper covers rock.";
-            humanScore++;
+            ++humanScore;
         } else if (humanChoice === "paper" && computerChoice === "scissors"){
             results.textContent = "You lose! Scissors cuts paper.";
-            computerScore++;
+            ++computerScore;
         } else if (humanChoice === "scissors" && computerChoice === "rock"){
             results.textContent = "You lose! Rock crushes scissors.";
-            computerScore++;
+            ++computerScore;
         } else if (humanChoice === "scissors" && computerChoice === "paper"){
             results.textContent = "You win! Scissors cuts paper.";
-            humanScore++;
+            ++humanScore;
         } else {
             results.textContent = "It's a tie!";
         }
+        //console.log(`inside: ${humanScore}`);
+        //console.log(`inside: ${computerScore}`);
+        score.textContent = `Human Score: ${humanScore} \n\n Computer Score: ${computerScore}`;
     }
+    //console.log(`outside: ${humanScore}`);
+    //console.log(`outside: ${computerScore}`);
 
     const rockBtn = document.querySelector('.rockBtn');
     const paperBtn = document.querySelector('.paperBtn');
@@ -59,12 +66,14 @@ function playGame() {
     scissorsBtn.addEventListener("click", () => playRound("scissors", getComputerChoice()));
     scissorsBtn.focus();
 
-    if (humanScore > computerScore) {
-        console.log("You win! Congratulations!")
-    } else if (humanScore < computerScore) {
-        console.log("You lose! Better luck next time!")
-    } else {
-        console.log("It's a tie!")
+    while ((humanScore + computerScore) === 5) {
+        if (humanScore > computerScore) {
+            console.log("You win! Congratulations!")
+        } else if (humanScore < computerScore) {
+            console.log("You lose! Better luck next time!")
+        } else {
+            console.log("It's a tie!")
+        }
     }
 }
 
