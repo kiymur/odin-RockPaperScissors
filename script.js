@@ -47,15 +47,6 @@ function playGame() {
         }
     }
 
-    //const humanSelection = getHumanChoice();
-    //const computerSelection = getComputerChoice();
-
-    for(var i = 0; i < 5; i++){
-        playRound(getHumanChoice(), getComputerChoice());
-        /*console.log(humanChoice);
-        console.log(computerChoice);*/
-    }
-
     if (humanScore > computerScore) {
         console.log("You win! Congratulations!")
     } else if (humanScore < computerScore) {
