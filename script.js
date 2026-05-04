@@ -50,7 +50,20 @@ function playGame() {
         }
         //console.log(`inside: ${humanScore}`);
         //console.log(`inside: ${computerScore}`);
-        score.textContent = `Human Score: ${humanScore} \n\n Computer Score: ${computerScore}`;
+
+        if (humanScore < 5 && computerScore < 5) {
+            score.textContent = `Human Score: ${humanScore} \n\n Computer Score: ${computerScore}`;
+        } else if (humanScore == 5) {
+            results.textContent = `Final Result: ${humanScore} - ${computerScore} You win! Congratulations!`;
+            humanScore = 0;
+            computerScore = 0;
+            score.textContent = " ";
+        } else if (computerScore == 5) {
+            results.textContent = `Final Result: ${humanScore} - ${computerScore} You lose! Better luck next time!`;
+            humanScore = 0;
+            computerScore = 0;
+            score.textContent = " ";
+        }
     }
     //console.log(`outside: ${humanScore}`);
     //console.log(`outside: ${computerScore}`);
@@ -64,17 +77,7 @@ function playGame() {
     paperBtn.addEventListener("click", () => playRound("paper", getComputerChoice()));
     paperBtn.focus();
     scissorsBtn.addEventListener("click", () => playRound("scissors", getComputerChoice()));
-    scissorsBtn.focus();
-
-    while ((humanScore + computerScore) === 5) {
-        if (humanScore > computerScore) {
-            console.log("You win! Congratulations!")
-        } else if (humanScore < computerScore) {
-            console.log("You lose! Better luck next time!")
-        } else {
-            console.log("It's a tie!")
-        }
-    }
+    scissorsBtn.focus(); 
 }
 
 playGame();
